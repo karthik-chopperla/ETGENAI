@@ -37,6 +37,8 @@
 
 AI Money Mentor is a **full-stack financial advisory web application** that goes beyond simple calculators. It acts as a personalized AI financial advisor by applying **adaptive, rule-based decision engines** to deliver prioritized, traceable action plans based on your unique financial situation.
 
+> 💡 **This system doesn't just calculate your finances — it prioritizes your financial life like a real advisor would.**
+
 ### What makes it different?
 
 | Traditional Finance Apps | AI Money Mentor |
@@ -48,33 +50,64 @@ AI Money Mentor is a **full-stack financial advisory web application** that goes
 
 ---
 
+### Design Philosophy
+
+Every recommendation answers four questions:
+
+| Question | Example |
+|---|---|
+| **What to do** | Increase SIP into ELSS |
+| **How much** | ₹8,500/month additional |
+| **By when** | Before March 31 |
+| **Why it matters** | Tax leakage directly erodes real returns |
+
+- Advice is **actionable, not theoretical** — no vague suggestions like "invest more".
+- Avoids recommending growth before **foundational safety is secured**.
+- Avoids overwhelming users with unrealistic numbers using **phased planning**.
+
+---
+
 ## ✨ Features
 
 ### 🏥 Financial Health Score
 - Calculates a composite **0–100 financial health score** based on savings rate, emergency fund coverage, debt burden, insurance status, and investment discipline.
-- Generates diagnostic reasons with **traffic-light severity ratings** (Critical / Warning / Info).
+- Generates diagnostic reasons with **priority-based severity signals** (High / Medium / Low priority).
 - Recommends specific corrective actions with impact estimates.
 
 ### 🧾 Tax Wizard (Indian Tax Regime)
 - **Side-by-side comparison** of Old vs New tax regimes for Indian taxpayers.
 - **Granular sensitivity analysis** to show exactly how each additional rupee of deduction (80C, 80D, HRA, NPS 80CCD, Home Loan Interest) reduces your tax liability.
+- Handles **Section 87A rebate scenarios**, where tax liability becomes zero for eligible income levels — demonstrating true domain depth.
 - Proactively identifies **missed deduction opportunities** and recommends optimal tax-shield instruments.
 
 ### 🔥 FIRE Planner (Financial Independence, Retire Early)
 - Multi-goal retirement corpus calculation with **inflation-adjusted projections**.
 - Supports **three risk profiles**: Conservative, Moderate, Aggressive with different equity/debt allocation ratios.
 - **Phased SIP step-up recommendations** for large shortfalls — instead of demanding an unrealistic jump, it gives a practical 3-step increase plan.
+- Uses a **phased SIP growth strategy** when required investment exceeds feasible limits, preventing unrealistic one-shot recommendations.
 - Tracks auxiliary financial goals (child's education, home purchase, etc.) alongside core retirement corpus.
 
 ### 📊 Mutual Fund Portfolio X-Ray
 - Fetches live NAV data from **MFAPI (free, no API key needed)**.
-- Detects **portfolio overlap** between active and index funds (false diversification warning).
+- Detects **potential overlap across funds using representative holdings** to flag false diversification.
 - Provides fund-level insights with allocation suggestions and TER warnings.
 
+> ⚠️ **Note:** Overlap analysis is based on representative holdings of fund categories (mock dataset), since real-time stock-level holdings APIs are paid/restricted. NAV data is fetched live.
+
 ### 🧠 Unified Advisor Engine
-- Aggregates outputs from Health, Tax, FIRE, and MF modules.
-- Generates a **single prioritized action plan** with reasoning for each priority level.
-- Produces a human-readable **interpretation summary** explaining the overall financial posture.
+- Aggregates outputs from Health, Tax, FIRE, and MF modules into a **single coherent action plan**.
+- Introduces a **priority-based decision engine** — users are never advised to invest before fixing foundational risks:
+  1. 🛡️ **Financial Safety** — Emergency Fund, Insurance coverage
+  2. 🔧 **Financial Leakage** — Debt burden, Tax inefficiency
+  3. 📈 **Wealth Creation** — FIRE corpus, SIP growth, MF optimization
+- Generates a **human-readable interpretation layer** that summarizes the user's overall financial condition in 1–2 lines and explains *why* certain priorities come first — making it feel like AI reasoning, not a calculator.
+
+### 🔄 What-If Simulation Engine
+- Dynamically recalculates all outputs as users adjust any input (savings, retirement age, deductions, SIP amount).
+- Shows real-time impact such as:
+  - *"Tax reduced by ₹5,000"* when NPS contribution increases
+  - *"Retirement accelerated by 2 years"* when SIP rises by ₹5,000/month
+- This **live feedback loop** is a major differentiator over static financial tools.
 
 ### ⚡ Life Event Advisor
 - Handles one-time financial events: **bonus, unexpected expense, salary raise**.
@@ -488,7 +521,8 @@ Calculates a weighted financial health score across 6 dimensions:
 - Flags high-overlap holdings with a TER warning.
 
 ### `services/advisor.py` — The Master Brain
-- `generate_unified_summary()`: Takes aggregated metrics from all 4 modules and produces a **ranked list of tasks** (top 2 critical priorities + next 3 steps) with clear reasoning.
+- `generate_unified_summary()`: Takes aggregated metrics from all 4 modules and produces a **ranked list of tasks** (top 2 critical priorities + next 3 steps) with clear reasoning. The priority order — Safety → Leakage → Growth — ensures users are never directed toward investments before foundational risks are resolved.
+- Generates a **human-readable interpretation summary**: a 1–2 line natural language explanation of *why* the current priority order was chosen, making the output feel like a real advisor's reasoning, not an automated report.
 - `process_life_event()`: Uses financial ratios (EF gap ratio, debt burden ratio) to determine the optimal split — not a fixed formula, but **context-sensitive** allocation logic.
 
 ---
@@ -565,5 +599,5 @@ GitHub: [@karthik-chopperla](https://github.com/karthik-chopperla)
 ---
 
 <p align="center">
-  Built with ❤️ for smarter financial decisions
+  Built with ❤️ for smarter financial decisions — because your money deserves a plan, not just a number.
 </p>
