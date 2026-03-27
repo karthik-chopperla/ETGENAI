@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Money Mentor V2 Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="brand">
+                <h2>Finance<span class="highlight">Agent</span></h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-target="dashboard-section">Master Dashboard</li>
+                <li data-target="health-section">Health Diagnostics</li>
+                <li data-target="tax-section">Intelligent Tax</li>
+                <li data-target="fire-section">FIRE Multi-Goal</li>
+                <li data-target="mf-section">Portfolio X-Ray</li>
+                <li data-target="event-section">Life Event Simulator</li>
+            </ul>
+
+            <div class="assumptions-panel">
+                <h3>Global Assumptions</h3>
+                <label>Inflation Rate (%)</label>
+                <input type="number" id="global-inflation" value="6" min="1" max="20" step="0.1">
+                <label>Safe Withdrawal (%)</label>
+                <input type="number" id="global-withdrawal" value="4" min="1" max="10" step="0.1">
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-header">
+                <h1>AI Financial Agent V2</h1>
+                <p class="subtitle">Dynamic reasoning engine for Indian financial planning.</p>
+                <div class="disclaimer">
+                    ⚠ <strong>Disclaimer:</strong> This is an educational AI tool, not SEBI-registered financial advice. Please consult a licensed advisor before making financial decisions. All outputs are estimates.
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                
+                <!-- 0. Master Dashboard Section -->
+                <section id="dashboard-section" class="card active">
+                    <h2>Unified Action Plan</h2>
+                    <p class="section-desc">Generate a holistic plan based on your recent inputs across all modules.</p>
+                    <button id="btn-master-sync" class="btn-primary">Synthesize All Data & Generate Plan</button>
+                    <div id="master-result" class="result-box hidden"></div>
+                </section>
+
+                <!-- 1. Health Diagnostics -->
+                <section id="health-section" class="card hidden">
+                    <h2>Advanced Health Score & Gap Analysis</h2>
+                    <p class="section-desc">Assess financial resilience, spending discipline, and goal preparedness.</p>
+                    <form id="health-form" class="form-grid">
+                        <div class="form-group"><label>Age</label><input type="number" id="health-age" required min="18"></div>
+                        <div class="form-group"><label>Monthly Income (₹)</label><input type="number" id="health-income" required min="0"></div>
+                        <div class="form-group"><label>Monthly Expenses (₹)</label><input type="number" id="health-expenses" required min="0"></div>
+                        <div class="form-group"><label>Monthly Savings (₹)</label><input type="number" id="health-savings" required min="0"></div>
+                        <div class="form-group"><label>Emergency Fund (Months)</label><input type="number" id="health-em-fund" step="0.1" required min="0"></div>
+                        <div class="form-group"><label>Insurance Status</label><select id="health-insurance"><option value="true">Yes</option><option value="false">No</option></select></div>
+                        <div class="form-group"><label>Total Debt (₹)</label><input type="number" id="health-total-debt" required min="0"></div>
+                        <div class="form-group"><label>Monthly EMI (₹)</label><input type="number" id="health-emi" required min="0"></div>
+                        <div class="form-group"><label>Long-term Investments Built?</label><select id="health-goals"><option value="true">Yes</option><option value="false">No</option></select></div>
+                        <button type="submit" class="btn-primary">Calculate Diagnostics</button>
+                    </form>
+                    <div id="health-impact" class="impact-badge hidden"></div>
+                    <div id="health-result" class="result-box hidden"></div>
+                </section>
+
+                <!-- 2. Intelligent Tax -->
+                <section id="tax-section" class="card hidden">
+                    <h2>Tax Optimization Engine</h2>
+                    <p class="section-desc">Regime selection, sensitivity analysis, and explicit slab tracking.</p>
+                    <form id="tax-form" class="form-grid">
+                        <div class="form-group"><label>Annual Salary (₹)</label><input type="number" id="tax-salary" required min="0"></div>
+                        <div class="form-group"><label>80C Investments (₹)</label><input type="number" id="tax-80c" value="0" min="0"></div>
+                        <div class="form-group"><label>80D Insurance (₹)</label><input type="number" id="tax-80d" value="0" min="0"></div>
+                        <div class="form-group"><label>HRA Exemption (₹)</label><input type="number" id="tax-hra" value="0" min="0"></div>
+                        <div class="form-group"><label>Home Loan Interest (₹)</label><input type="number" id="tax-home" value="0" min="0"></div>
+                        <div class="form-group"><label>NPS 80CCD(1B) (₹)</label><input type="number" id="tax-nps" value="0" min="0"></div>
+                        <button type="submit" class="btn-primary">Analyze Taxes</button>
+                    </form>
+                    <div id="tax-impact" class="impact-badge hidden"></div>
+                    <div id="tax-result" class="result-box hidden"></div>
+                </section>
+
+                <!-- 3. FIRE Multi-Goal -->
+                <section id="fire-section" class="card hidden">
+                    <h2>Dynamic FIRE & Multi-Goal Trajectory</h2>
+                    <p class="section-desc">Simulate retirements with custom risk profiles and overlapping goals.</p>
+                    <form id="fire-form" class="form-grid">
+                        <div class="form-group"><label>Current Age</label><input type="number" id="fire-current-age" required min="18"></div>
+                        <div class="form-group"><label>Retirement Age</label><input type="number" id="fire-retirement-age" required min="18"></div>
+                        <div class="form-group"><label>Current Equity Corpus (₹)</label><input type="number" id="fire-equity" value="0" required min="0"></div>
+                        <div class="form-group"><label>Current PPF/Debt (₹)</label><input type="number" id="fire-debt" value="0" required min="0"></div>
+                        <div class="form-group"><label>Total Monthly SIP (₹)</label><input type="number" id="fire-sip" required min="0"></div>
+                        <div class="form-group"><label>Target Post-Retirement Expense (₹/mo)</label><input type="number" id="fire-expenses" required min="0"></div>
+                        <div class="form-group">
+                            <label>Risk Profile</label>
+                            <select id="fire-risk">
+                                <option value="conservative">Conservative (60% Debt)</option>
+                                <option value="moderate" selected>Moderate (70% Equity)</option>
+                                <option value="aggressive">Aggressive (85% Equity)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Aux Goal: Target Amount (₹)</label>
+                            <input type="number" id="fire-goal1-amt" value="0" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Aux Goal: Years to Target</label>
+                            <input type="number" id="fire-goal1-yrs" value="0" min="0">
+                        </div>
+                        <button type="submit" class="btn-primary">Simulate Trajectory</button>
+                    </form>
+                    <div id="fire-impact" class="impact-badge hidden"></div>
+                    <div id="fire-result" class="result-box hidden"></div>
+                </section>
+
+                <!-- 4. MF Portfolio X-Ray -->
+                <section id="mf-section" class="card hidden">
+                    <h2>MF Overlap X-Ray</h2>
+                    <p class="section-desc">Identify concentration risks, stock overlap warnings, and class skew.</p>
+                    <form id="mf-form">
+                        <div id="mf-inputs" style="display:flex; flex-direction:column; gap:1rem;">
+                            <div class="mf-row" style="display:flex; gap:1rem;">
+                                <input type="text" class="mf-code" placeholder="Scheme Code (e.g. 120503)" required>
+                                <input type="number" class="mf-units" placeholder="Units Owned" step="0.001" required min="0">
+                            </div>
+                        </div>
+                        <button type="button" id="btn-add-fund" style="margin-top:1rem; padding: 0.5rem; background:#333; color:#fff; border:none; cursor:pointer;">+ Add Another Fund</button>
+                        <button type="submit" class="btn-primary" style="margin-top:1rem;">Perform X-Ray</button>
+                    </form>
+                    <div id="mf-result" class="result-box hidden"></div>
+                </section>
+
+                <!-- 5. Life Event Simulator -->
+                <section id="event-section" class="card hidden">
+                    <h2>Life Event Advisor (Rule-based)</h2>
+                    <p class="section-desc">Ask the agent how to deploy sudden liquidity based on your state.</p>
+                    <form id="event-form" class="form-grid">
+                        <div class="form-group">
+                            <label>Event Type</label>
+                            <select id="event-type">
+                                <option value="bonus">Received Bonus / Windfall</option>
+                                <option value="raise">Salary Raise Accumulation</option>
+                                <option value="expense">Sudden Large Expense</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label>Event Amount (₹)</label><input type="number" id="event-amount" required min="1"></div>
+                        <div class="form-group"><label>Current Emergency Fund (Months filled)</label><input type="number" id="event-ef" value="0" step="0.1" min="0"></div>
+                        <div class="form-group"><label>Current High-Interest Debt (₹)</label><input type="number" id="event-debt" value="0" min="0"></div>
+                        <button type="submit" class="btn-primary">Get Allocation Strategy</button>
+                    </form>
+                    <div id="event-result" class="result-box hidden"></div>
+                </section>
+                
+            </div>
+        </main>
+    </div>
+    
+    <script src="/static/app.js"></script>
+</body>
+</html>
