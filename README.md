@@ -146,32 +146,223 @@ The entire system runs without any paid API dependencies.
 
 ---
 
-## Getting Started
+## Running Locally
 
-### Prerequisites
+This section covers everything from download to a working browser session. Follow the steps for your operating system.
 
-- Python 3.11+
-- Node.js 18+ (only for `frontend-new`)
-- Git
+---
 
-### Backend
+### Step 1 — Check Prerequisites
+
+Before anything, verify these are installed on your machine.
+
+**Check Python version (must be 3.11 or higher):**
+```bash
+python --version
+```
+Expected output: `Python 3.11.x` or higher. If not installed, download from [python.org](https://www.python.org/downloads/).
+
+**Check Git:**
+```bash
+git --version
+```
+Expected output: `git version 2.x.x`. If not installed, download from [git-scm.com](https://git-scm.com/).
+
+**Check Node.js (only needed if you want the React frontend):**
+```bash
+node --version
+npm --version
+```
+Expected output: `v18.x.x` and `9.x.x` or higher. Download from [nodejs.org](https://nodejs.org/) if missing.
+
+---
+
+### Step 2 — Download the Project
 
 ```bash
 git clone https://github.com/karthik-chopperla/FinanceAgent.git
 cd FinanceAgent
+```
 
+You should now be inside a folder called `FinanceAgent` with this structure visible:
+```
+backend/   frontend/   frontend-new/   requirements.txt   .gitignore   README.md
+```
+
+---
+
+### Step 3 — Set Up Python Environment
+
+Creating a virtual environment keeps dependencies isolated from your system Python.
+
+**Windows:**
+```bash
 python -m venv venv
-# Windows
 venv\Scripts\activate
-# macOS / Linux
-source venv/bin/activate
+```
 
+**macOS / Linux:**
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+After activation, your terminal prompt will show `(venv)` at the start. That confirms it worked.
+
+**Install dependencies:**
+```bash
 pip install -r requirements.txt
 ```
 
-### Running
+Expected output (last few lines):
+```
+Successfully installed fastapi-0.111.0 uvicorn-0.29.0 pydantic-2.7.1 requests-2.31.0 ...
+```
 
-**Option A — FastAPI backend with vanilla frontend**
+---
+
+### Step 4 — Start the Backend Server
+
+Run this from inside the `FinanceAgent` folder with your virtual environment active:
+
+```bash
+uvicorn backend.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+Expected output:
+```
+INFO:     Will watch for changes in these directories: ['...']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [...]
+INFO:     Started server process [...]
+INFO:     Application startup complete.
+```
+
+Open your browser and go to: **http://localhost:8000**
+
+You should see the AI Money Mentor interface load immediately. The vanilla frontend is bundled with the backend — no separate frontend server needed for this option.
+
+---
+
+### Step 5 — Verify the API is Working
+
+Open a new terminal tab (keep the server running) and run:
+
+```bash
+curl -X POST http://localhost:8000/api/health \
+  -H "Content-Type: application/json" \
+  -d '{
+    "age": 30,
+    "monthly_income": 150000,
+    "monthly_expenses": 80000,
+    "savings_amount": 500000,
+    "emergency_fund_months": 3,
+    "insurance_status": true,
+    "total_debt": 1000000,
+    "emi": 20000,
+    "has_long_term_investments": true
+  }'
+```
+
+**Windows (PowerShell):**
+```powershell
+Invoke-RestMethod -Uri "http://localhost:8000/api/health" `
+  -Method POST `
+  -ContentType "application/json" `
+  -Body '{
+    "age": 30,
+    "monthly_income": 150000,
+    "monthly_expenses": 80000,
+    "savings_amount": 500000,
+    "emergency_fund_months": 3,
+    "insurance_status": true,
+    "total_debt": 1000000,
+    "emi": 20000,
+    "has_long_term_investments": true
+  }'
+```
+
+You should get back a JSON response with a health score, grade, and recommended actions. If you see that, the entire system is working.
+
+---
+
+### Step 6 — Open Swagger UI (Optional but Recommended)
+
+Go to **http://localhost:8000/docs**
+
+This gives you an interactive interface to test every API endpoint without writing any code. You can fill in the request body and hit "Execute" to see live responses from each module.
+
+---
+
+### Optional — React Frontend (Hot Reload Dev Mode)
+
+If you want to run the React + TypeScript frontend instead:
+
+Keep the FastAPI backend running on port 8000, then open a second terminal:
+
+```bash
+cd frontend-new
+npm install
+npm run dev
+```
+
+Expected output:
+```
+  VITE v5.x.x  ready in xxx ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+```
+
+Open **http://localhost:5173** — changes you make to frontend code will hot-reload instantly.
+
+---
+
+### Stopping the Server
+
+Press `Ctrl + C` in the terminal where the server is running. To deactivate the virtual environment:
+
+```bash
+deactivate
+```
+
+---
+
+### Troubleshooting
+
+**`ModuleNotFoundError: No module named 'backend'`**
+Make sure you are running uvicorn from the root `FinanceAgent/` folder, not from inside `backend/`.
+
+```bash
+# Wrong
+cd backend
+uvicorn main:app --reload
+
+# Correct
+cd FinanceAgent
+uvicorn backend.main:app --reload
+```
+
+**`Address already in use` on port 8000**
+Another process is using port 8000. Either stop that process or run on a different port:
+```bash
+uvicorn backend.main:app --reload --port 8001
+```
+Then open `http://localhost:8001`.
+
+**`pip install` fails with permissions error on macOS/Linux**
+Use `pip3` instead of `pip`, or prefix with `python3 -m pip install -r requirements.txt`.
+
+**Virtual environment not activating on Windows**
+Run PowerShell as Administrator and execute:
+```powershell
+Set-ExecutionPolicy RemoteSigned
+```
+Then try `venv\Scripts\activate` again.
+
+---
+
+### Getting Started
 
 The backend serves the frontend automatically from `/`.
 
